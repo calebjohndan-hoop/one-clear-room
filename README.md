@@ -92,7 +92,7 @@ It's a static page, so it costs nothing to keep online, and any agency can copy 
 
 ## How AI was used
 
-I used Claude (Anthropic) to help with research, code, writing and the demo video. The video voice is synthetic, made with the open-source Kokoro model. Numbers were checked against the papers listed in [SOURCES.md](SOURCES.md).
+I used Claude to help me with research and code
 
 ## Licence
 
