@@ -40,7 +40,8 @@ button[aria-pressed=true] { background: #fbe9dc; border-color: var(--ember); col
 .chip { display: inline-block; font-weight: 650; color: #fff; padding: .1rem .55rem; border-radius: 4px; background: var(--c, var(--soft)); }
 [data-band=good] { --c: var(--good); } [data-band=moderate] { --c: var(--moderate); } [data-band=sensitive] { --c: var(--sensitive); }
 [data-band=unhealthy] { --c: var(--unhealthy); } [data-band=very] { --c: var(--very); } [data-band=hazardous] { --c: var(--hazardous); }
-.switches { display: flex; flex-wrap: wrap; gap: .6rem; margin: .8rem 0 .5rem; }
+.switches { display: flex; flex-wrap: wrap; gap: .45rem; margin: .8rem 0 .5rem; }
+.switches button { padding: .6rem .75rem; } .switches .quiet { padding-inline: .4rem; }
 .say { font-size: 1.125rem; font-weight: 550; min-height: 3.1em; margin: 0; }
 .chart { margin: 0; position: relative; }
 .chart figcaption { display: flex; justify-content: space-between; color: var(--soft); font-variant-numeric: tabular-nums; }
