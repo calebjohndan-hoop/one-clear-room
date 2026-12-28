@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Clear Room</title>
+<meta name="description" content="Turn a box fan and furnace filters into one cleaner-air room for wildfire smoke. Built on EPA lab measurements. Free, offline, English and Spanish.">
+<meta name="theme-color" content="#1d3b40">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header class="top">
+  <p class="name" data-t="title"></p>
+  <div class="lang" role="group" aria-label="Language / Idioma">
+    <button type="button" data-lang="en">English</button><button type="button" data-lang="es" lang="es">Español</button>
+  </div>
+</header>
+<main>
+  <section class="work">
+    <div class="ask">
+      <h1 data-t="headline"></h1>
+      <p class="intro" data-t="intro"></p>
+      <p class="sample" id="sample" data-t="sample"></p>
+      <form id="form" autocomplete="off">
+        <fieldset>
+          <legend data-t="outside"></legend>
+          <div class="line"><label for="aqi" data-t="aqi"></label><output id="aqiOut" for="aqi"></output></div>
+          <input type="range" id="aqi" min="0" max="500" step="1">
+          <p class="hint"><span class="chip" id="aqiBand"></span> <span id="pmOut"></span></p>
+          <div class="line city"><label for="city" data-t="city"></label></div>
+          <div class="cityrow"><input type="text" id="city" data-ph="cityPh"><button type="button" class="quiet" id="cityBtn" data-t="cityBtn"></button></div>
+          <p class="hint" id="cityMsg" role="status"></p>
+        </fieldset>
+        <fieldset>
+          <legend data-t="room"></legend>
+          <div class="nums">
+            <label><span data-t="width"></span><input type="number" id="w" min="5" max="60" inputmode="numeric"></label>
+            <label><span data-t="length"></span><input type="number" id="l" min="5" max="60" inputmode="numeric"></label>
+            <label><span data-t="ceiling"></span><input type="number" id="h" min="6" max="20" inputmode="numeric"></label>
+            <label><span data-t="home"></span><input type="number" id="home" min="100" max="6000" step="50" inputmode="numeric"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend data-t="leak"></legend>
+          <div class="seg">
+            <label><input type="radio" name="leak" value="tight"><span data-t="tight"></span></label>
+            <label><input type="radio" name="leak" value="average"><span data-t="average"></span></label>
+            <label><input type="radio" name="leak" value="leaky"><span data-t="leaky"></span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend data-t="have"></legend>
+          <label class="check"><input type="checkbox" id="fan"><span data-t="fan"></span></label>
+          <div class="line"><label for="filters" data-t="filters"></label><select id="filters"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+          <div class="line"><label for="budget" data-t="budget"></label><output id="budgetOut" for="budget"></output></div>
+          <input type="range" id="budget" min="0" max="130" step="5">
+        </fieldset>
+      </form>
+    </div>
+    <div class="show" id="show">
+      <div class="stage">
+        <canvas id="scene" role="img"></canvas>
+        <div class="reading">
+          <p class="lab" data-t="now"></p>
+          <p class="num"><span id="level"></span> <small>µg/m³</small></p>
+          <p class="chip" id="band"></p>
+        </div>
+      </div>
+      <div class="switches">
+        <button type="button" id="bFan" class="main"></button>
+        <button type="button" id="bDoor"></button>
+        <button type="button" id="bFilter"></button>
+        <button type="button" id="bReset" class="quiet" data-t="restart"></button>
+      </div>
+      <p class="say" id="say" role="status"></p>
+      <figure class="chart">
+        <figcaption><span data-t="chart"></span><span id="clock"></span></figcaption>
+        <svg id="chart" viewBox="0 0 800 210" role="img" preserveAspectRatio="none"></svg>
+        <div id="chartText" aria-hidden="true"></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="plan" id="plan" aria-labelledby="planH">
+    <div class="planhead">
+      <canvas id="pic" width="560" height="440" role="img"></canvas>
+      <div>
+        <h2 id="planH" data-t="plan"></h2>
+        <p class="pick" id="pick"></p>
+        <p id="why"></p>
+        <dl id="facts"></dl>
+      </div>
+    </div>
+    <div class="two">
+      <div><h3 data-t="parts"></h3><ul class="parts" id="parts"></ul></div>
+      <div><h3 data-t="steps"></h3><ol class="steps" id="steps"></ol></div>
+    </div>
+  </section>
+
+  <section class="filter">
+    <h2 id="filterH"></h2>
+    <p data-t="filterText"></p>
+    <p class="hint" data-t="filterNote"></p>
+    <p class="acts"><button type="button" class="main" id="cal" data-t="cal"></button><button type="button" id="print" data-t="print"></button></p>
+  </section>
+
+  <section class="care">
+    <div><h2 data-t="keep"></h2><ul id="rules"></ul></div>
+    <div><h2 data-t="safe"></h2><ul id="safety"></ul></div>
+    <div class="leave"><h2 data-t="leave"></h2><p data-t="leaveText"></p></div>
+  </section>
+
+  <section class="compare">
+    <h2 data-t="compare"></h2>
+    <div class="scroll"><table><thead><tr><th data-t="cDesign"></th><th data-t="cClean"></th><th data-t="cPrice"></th><th data-t="cNoise"></th><th data-t="cFits"></th><td></td></tr></thead><tbody id="rows"></tbody></table></div>
+    <p class="hint" data-t="compareNote"></p>
+  </section>
+
+  <section class="sure">
+    <h2 data-t="sure"></h2>
+    <p data-t="sureText"></p>
+    <div class="bars" id="bars"></div>
+    <p data-t="sureGap"></p>
+    <p class="hint" data-t="limits"></p>
+    <p><a href="https://github.com/calebjohndan-hoop/one-clear-room/blob/main/SOURCES.md" data-t="src"></a></p>
+  </section>
+</main>
+<p class="offline" id="offline" role="status" hidden></p>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

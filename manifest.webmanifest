@@ -1,0 +1,1 @@
+{ "name": "One Clear Room", "short_name": "Clear Room", "start_url": "./", "display": "standalone", "background_color": "#eef5f4", "theme_color": "#1d3b40", "icons": [{ "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }] }
